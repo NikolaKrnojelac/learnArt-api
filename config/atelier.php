@@ -22,4 +22,5 @@ return [
 
     'featured_artists' => ['min_works' => 3, 'limit' => 8],
     'filter_regions_limit' => 8,
+    'rate_limit_per_minute' => (int) env('API_RATE_LIMIT', 120),
 ];

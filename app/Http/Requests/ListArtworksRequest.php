@@ -24,13 +24,17 @@ class ListArtworksRequest extends FormRequest
     public function rules(): array
 {
     return [
-        'page' => ['integer', 'min:1'],
+        'page' => ['integer', 'min:1', 'max:10000'],
         'per_page' => ['integer', 'min:1', 'max:50'],
-        'type' => ['string', 'max:64'],
+        'type' => [Rule::in(array_keys(config('atelier.mediums')))],
         'regions' => ['string', 'max:500'],
-        'year_from' => ['integer'],
-        'year_to' => ['integer'],
-        'q' => ['string', 'max:100'],
+        'year_from' => ['integer', 'between:-5000,3000'],
+        'year_to' => [
+            'integer',
+            'between:-5000,3000',
+            Rule::when($this->filled('year_from'), ['gte:year_from']),
+        ],
+        'q' => ['string', 'min:1', 'max:100'],
         'ids' => ['string', 'max:1000'],
         'sort' => [Rule::in(['shuffle', 'year'])],
         'artist' => ['string', 'max:255'],
